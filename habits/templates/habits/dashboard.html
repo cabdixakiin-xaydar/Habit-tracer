@@ -1,0 +1,59 @@
+{% extends 'habits/base_dashboard.html' %}
+
+{% block title %}Dashboard - HabitTracker{% endblock %}
+
+{% block dashboard_content %}
+<div class="dashboard-header">
+    <h1>Today's Habits - {{ today|date:"F j, Y" }}</h1>
+    <div class="header-actions">
+        <a href="{% url 'habits:create_habit' %}" class="btn btn-primary">+ New Habit</a>
+        <a href="{% url 'habits:history' %}" class="btn btn-secondary">History</a>
+    </div>
+</div>
+
+<div class="stats-bar">
+    <div class="stat-card">
+        <div class="stat-number" id="stat-completed">{{ completed_today }}</div>
+        <div class="stat-label">Completed</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-number" id="stat-pending">{{ pending_today }}</div>
+        <div class="stat-label">Pending</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-number">{{ total_habits_today }}</div>
+        <div class="stat-label">Total</div>
+    </div>
+</div>
+
+<div class="habits-list">
+{% for completion in today_habits %}
+<div class="habit-card {% if completion.completed %}completed{% endif %}" data-completion-id="{{ completion.id }}">
+    <div class="habit-info">
+        <h3>{{ completion.habit.title }}</h3>
+        {% if completion.habit.description %}
+        <p class="habit-description">{{ completion.habit.description }}</p>
+        {% endif %}
+        <span class="habit-frequency">{{ completion.habit.frequency|title }}</span>
+    </div>
+    <div class="habit-actions">
+        <div class="completion-toggle">
+            <label class="toggle-label">
+                <input type="checkbox" class="toggle-checkbox" {% if completion.completed %}checked{% endif %}>
+                <span class="toggle-slider"></span>
+            </label>
+        </div>
+        <div class="streak-counter">
+            <span class="streak-number">{{ completion.habit.streak }}</span>
+            <span class="streak-label">day streak</span>
+        </div>
+    </div>
+</div>
+{% empty %}
+<div class="empty-state">
+    <p>You don't have any habits yet.</p>
+    <a href="{% url 'habits:create_habit' %}" class="btn btn-primary">Create your first habit</a>
+</div>
+{% endfor %}
+</div>
+{% endblock %}

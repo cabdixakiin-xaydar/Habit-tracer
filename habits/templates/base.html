@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Habit Tracker{% endblock %}</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/base.css' %}">
+    <link rel="stylesheet" href="{% static 'css/components.css' %}">
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+    {% comment %} <nav class="navbar">
+        <div class="nav-container">
+            <a href="{% url 'habits:dashboard' %}" class="nav-logo">HabitTracker</a>
+            <div class="nav-menu">
+                {% if user.is_authenticated %}
+                    <a href="{% url 'habits:dashboard' %}">Dashboard</a>
+                    <a href="{% url 'habits:create_habit' %}">Create Habit</a>
+                    <a href="{% url 'habits:history' %}">History</a>
+                    <span class="user-info">Hello, {{ user.username }}</span>
+                    <a href="{% url 'habits:logout' %}">Logout</a>
+                {% else %}
+                    <a href="{% url 'habits:login' %}">Login</a>
+                    <a href="{% url 'habits:signup' %}">Sign Up</a>
+                {% endif %}
+            </div>
+        </div>
+    </nav> {% endcomment %}
+
+    <main class="main-content">
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    <script src="{% static 'js/base.js' %}"></script>
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

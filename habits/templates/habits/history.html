@@ -1,0 +1,62 @@
+{% extends 'habits/base_dashboard.html' %}
+
+{% block title %}Completion History - HabitTracker{% endblock %}
+
+{% block dashboard_content %}
+<div class="history-container">
+    <div class="history-header">
+        <h1>Completion History</h1>
+        <div class="habit-filter">
+            <label for="habit-select">Filter by habit:</label>
+            <select id="habit-select" onchange="filterHistory()">
+                <option value="{% url 'habits:history' %}">All Habits</option>
+                {% for habit in habits %}
+                <option value="{% url 'habits:habit_history' habit.id %}" {% if selected_habit and selected_habit.id == habit.id %}selected{% endif %}>
+                    {{ habit.title }}
+                </option>
+                {% endfor %}
+            </select>
+        </div>
+    </div>
+    
+    <div class="stats-summary">
+        <div class="summary-card">
+            <div class="summary-number">85%</div>
+            <div class="summary-label">Completion Rate</div>
+        </div>
+        <div class="summary-card">
+            <div class="summary-number">42</div>
+            <div class="summary-label">Total Completions</div>
+        </div>
+        <div class="summary-card">
+            <div class="summary-number">15</div>
+            <div class="summary-label">Current Streak</div>
+        </div>
+    </div>
+    
+    <div class="month-selector">
+        <button class="month-btn">&larr; Previous</button>
+        <div class="current-month">September 2023</div>
+        <button class="month-btn">Next &rarr;</button>
+    </div>
+
+    <div class="calendar-view">
+        {% for date, completions in history_data.items %}
+        <div class="calendar-day">
+            <div class="day-header">{{ date|date:"M j" }}</div>
+            <div class="day-completions">
+                {% for completion in completions %}
+                <div class="completion-status {% if completion.completed %}completed{% else %}not-completed{% endif %}"
+                     title="{{ completion.habit.title }} - {% if completion.completed %}Completed{% else %}Not Completed{% endif %}">
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        {% empty %}
+        <div class="empty-state">
+            <p>No completion history yet. Start tracking your habits to see your progress!</p>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="dashboard-layout">
+    <aside class="sidebar">
+        <div class="sidebar-header">HabitTracker</div>
+        <nav class="sidebar-nav">
+            <a href="{% url 'habits:dashboard' %}" class="{% if request.resolver_match.url_name == 'dashboard' %}active{% endif %}">Dashboard</a>
+            <a href="{% url 'habits:create_habit' %}" class="{% if request.resolver_match.url_name == 'create_habit' %}active{% endif %}">Create Habit</a>
+            <a href="{% url 'habits:history' %}" class="{% if request.resolver_match.url_name == 'history' %}active{% endif %}">History</a>
+            <a href="{% url 'habits:logout' %}">Logout</a>
+        </nav>
+    </aside>
+
+    <div class="dashboard-main">
+        {% block dashboard_content %}
+        {% endblock %}
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/dashboard.js' %}"></script>
+{% endblock %}
